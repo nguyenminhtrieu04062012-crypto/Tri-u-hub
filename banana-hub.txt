@@ -1,0 +1,51 @@
+-- Khởi tạo Library (Giao diện)
+local Flux = loadstring(game:HttpGet"https://raw.githubusercontent.com/dawid-scripts/Fluent/master/main.lua")()
+local Window = Flux:CreateWindow{
+    Name = "Null Hub | [BETA]",
+    Description = "Script by Null Team",
+    Theme = "Dark",
+    Size = UDim2.fromOffset(550, 350),
+    Color = Color3.fromRGB(0, 255, 255) -- Màu xanh Neon đặc trưng của Null Hub
+}
+
+-- Các Tab chính
+local Tabs = {
+    Main = Window:AddTab{ Title = "Main", Icon = "home" },
+    Farm = Window:AddTab{ Title = "Auto Farm", Icon = "swords" },
+    Stats = Window:AddTab{ Title = "Stats", Icon = "bar-chart" },
+    Settings = Window:AddTab{ Title = "Settings", Icon = "settings" }
+}
+
+-- Thêm các tính năng vào Tab Main
+Tabs.Main:AddParagraph({
+    Title = "Chào mừng tới Null Hub",
+    Content = "Chúc bạn chơi game vui vẻ!"
+})
+
+-- Ví dụ: Tính năng Auto Farm
+local AutoFarmToggle = Tabs.Farm:AddToggle("AutoFarm", {Title = "Auto Farm Level", Default = false})
+
+AutoFarmToggle:OnChanged(function()
+    _G.AutoFarm = AutoFarmToggle.Value
+    while _G.AutoFarm do
+        task.wait(0.1)
+        -- Chèn logic Auto Farm của bạn ở đây
+        print("Đang Farm...")
+    end
+end)
+
+-- Ví dụ: Nút nâng điểm (Stats)
+Tabs.Stats:AddButton({
+    Title = "Nâng Melee",
+    Description = "Tự động nâng điểm vào Cận chiến",
+    Callback = function()
+        print("Đã nâng Melee!")
+    end
+})
+
+-- Thông báo khi Script chạy thành công
+Flux:Notify{
+    Title = "Null Hub",
+    Content = "Script đã nạp thành công!",
+    Duration = 5
+}
